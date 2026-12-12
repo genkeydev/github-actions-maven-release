@@ -153,7 +153,8 @@ docker run -it ghcr.io/genkeydev/docker-maven-release:latest  bash
 ```
 
 ```bash
-ssh-keygen -b 2048 -t rsa -f /tmp/sshkey -q -N ""
+# GitHub requires RSA deploy keys of at least 3072 bits
+ssh-keygen -b 3072 -t rsa -f /tmp/sshkey -q -N ""
 export SSH_PRIVATE_KEY=$(base64 -w 0 /tmp/sshkey)
 export SSH_PUBLIC_KEY=$(cat /tmp/sshkey.pub)
 echo -n "Copy the following SSH private key and add it to your repo secrets under the name 'SSH_PRIVATE_KEY':"
